@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#142B4F" />
+  <meta name="description" content="A little blue Christmas surprise for Kazz." />
+  <title>Snoopy Blue Christmas Wonderland</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <div class="snow-layer" aria-hidden="true"></div>
+    <div class="star-layer" aria-hidden="true"><i>✦</i><i>✧</i><i>✦</i><i>✧</i><i>✦</i></div>
+
+    <header class="topbar">
+      <button class="top-back" id="topBack" type="button" aria-label="Go back to the previous screen">← BACK</button>
+      <div class="progress-wrap" aria-label="Experience progress">
+        <span class="progress-label" id="progressLabel">A LITTLE BLUE SURPRISE</span>
+        <div class="progress-track"><span class="progress-fill" id="progressFill"></span></div>
+      </div>
+      <button class="sound-toggle" id="soundToggle" type="button" aria-label="Toggle ambient sparkle sound" aria-pressed="false"><span>♪</span></button>
+    </header>
+
+    <main id="experience" tabindex="-1">
+      
+      <section class="screen screen-greeting is-active" data-screen="1" data-label="A LITTLE BLUE SURPRISE">
+        <div class="light-string" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        <div class="greeting-copy reveal-up">
+          <h1>Merry<br /><em>Christmas!</em> <span class="heading-tree">✦</span></h1>
+          <p class="lede">Something special is waiting<br class="mobile-break" /> for you...</p>
+          <button class="btn btn-primary" data-next="2">Start the surprise <span></span></button>
+        </div>
+        <div class="hero-art art-stage reveal-in" aria-label="Replaceable Snoopy Christmas illustration">
+          <div class="moon-halo"></div>
+          <div class="asset-frame snoopy-art"><img src="snoopywithcoffee.png" alt="Snoopy with a cup of coffee" /></div>
+          <span class="art-caption">made just for you, fye</span>
+        </div>
+      </section>
+
+      <!-- SCREEN 2: Snoopy surprise -->
+      <section class="screen screen-surprise" data-screen="2" data-label="SNOOPY HAS A SURPRISE">
+        <div class="section-intro">
+          <h2>Snoopy has a<br /><em>surprise</em> for you!</h2>
+          <p>He’s been keeping this under his hat all day.</p>
+        </div>
+        <div class="surprise-layout">
+          <div class="polaroid tilted-left"><div class="asset-frame mini-art"><img id="surprisePolaroidImg" src="snoopywithhat.png" alt="Snoopy carrying a Christmas gift" /></div><span>for my favorite person</span></div>
+          <div class="gift-note-card" id="surpriseCard">
+            <div class="card-snow">✧ &nbsp; ✦ &nbsp; ✧</div>
+            <div id="surpriseDefault">
+              <span class="tiny-label">A VERY IMPORTANT QUESTION</span>
+              <h3>Will you open<br />Snoopy’s gift?</h3>
+              <div class="button-row"><button class="btn btn-primary" data-next="3">Open</button><button class="btn btn-ghost" id="ignoreBtn" type="button">Ignore</button></div>
+            </div>
+            <div class="surprise-reaction is-hidden" id="surpriseReaction">
+              <span class="reaction-icon">🥺</span>
+              <h3>Waittt! You’re really<br />going to ignore Snoopy?</h3>
+              <p>Please give me a chance to show you something special!</p>
+              <div class="button-row"><button class="btn btn-primary" data-next="3">Okay, I’ll open it!</button><button class="btn btn-ghost" id="stillNoBtn" type="button">Still no!</button></div>
+            </div>
+          </div>
+        </div>
+        <span class="scribble scribble-one">psst...</span>
+      </section>
+
+      <!-- SCREEN 3: Can you resist -->
+      <section class="screen screen-resist" data-screen="3" data-label="CAN YOU RESIST">
+        <div class="resist-layout">
+          <div class="resist-copy reveal-up">
+            <h2>Can you<br /><em>resist?</em> <span class="eyes">👀</span></h2>
+            <p>I prepared something special<br />just for you.</p>
+            <button class="btn btn-primary" data-next="4">Open your surprise <span></span></button>
+          </div>
+          <div class="snowglobe reveal-in">
+            <div class="globe-stars">✦　✧　✦</div>
+            <div class="asset-frame globe-art"><img src="snoopywithfriends.png" alt="Snoopy with friends" /></div>
+            <div class="globe-base"><span>made with a little magic</span></div>
+</div>
+      </section>
+
+      <!-- SCREEN 4: Gift box -->
+      <section class="screen screen-box" data-screen="4" data-label="UNWRAP THE MAGIC">
+        <div class="box-copy"><p class="eyebrow">just for you</p><h2>A little gift<br /><em>for you</em></h2><p>Tap the gift box to unwrap<br />your surprise.</p></div>
+        <button class="gift-box" id="giftBox" type="button" aria-label="Open gift box">
+          <span class="box-glow"></span><span class="lid"><i class="lid-ribbon"></i></span><span class="box-body"><i class="box-ribbon"></i></span><span class="box-bow bow-left"></span><span class="box-bow bow-right"></span>
+        </button>
+        <div class="spark-burst" id="sparkBurst" aria-hidden="true">✦　✧　✦<br />✧　♡　✧</div>
+        <p class="tap-hint" id="tapHint">tap anywhere on the box <span>↓</span></p>
+      </section>
+
+      <!-- SCREEN 5: Gift selection -->
+      <section class="screen screen-selection" data-screen="5" data-label="CHOOSE A LITTLE GIFT">
+        <div class="selection-heading"><p class="eyebrow">four little doors</p><h2>A little gift<br /><em>for you</em></h2><p>Click any of these gifts to discover your surprise.</p></div>
+        <div class="gift-grid">
+          <button class="gift-tile tile-photo" data-next="6" type="button"><span class="tile-icon">▧</span><span class="tile-name">Photo<br /><em>memories</em></span><span class="tile-arrow"></span><span class="tile-tape"></span></button>
+          <button class="gift-tile tile-music" data-next="7" type="button"><span class="tile-icon">◖</span><span class="tile-name">A little<br /><em>music</em></span><span class="tile-arrow"></span><span class="tile-tape"></span></button>
+          <button class="gift-tile tile-letter" data-next="8" type="button"><span class="tile-icon">♡</span><span class="tile-name">A love<br /><em>letter</em></span><span class="tile-arrow"></span><span class="tile-tape"></span></button>
+          <button class="gift-tile tile-final" data-next="9" type="button"><span class="tile-icon">✦</span><span class="tile-name">One more<br /><em>surprise</em></span><span class="tile-arrow"></span><span class="tile-tape"></span></button>
+        </div>
+      </section>
+
+      <!-- SCREEN 6: Photo gallery -->
+      <section class="screen screen-gallery" data-screen="6" data-label="PHOTO MEMORIES">
+        <div class="experience-heading"><div><h2>Little moments,<br /><em>kept close</em></h2></div><span class="chapter-mark">01 / 04</span></div>
+        <div class="gallery-layout">
+          <div class="polaroid-gallery">
+            <button class="photo-card photo-a" data-full="hannismile.png" type="button"><div class="asset-frame photo-frame"><img src="hannismile.png" alt="Photo 01" /></div><span class="photo-caption">the way you smile</span></button>
+            <button class="photo-card photo-b" data-full="hannicute.png" type="button"><div class="asset-frame photo-frame"><img src="hannicute.png" alt="Photo 02" /></div><span class="photo-caption">a day worth remembering</span></button>
+            <button class="photo-card photo-c" data-full="hanniunicorn.png" type="button"><div class="asset-frame photo-frame"><img src="hanniunicorn.png" alt="Photo 03" /></div><span class="photo-caption">just us</span></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 7: Music -->
+      <section class="screen screen-music" data-screen="7" data-label="A LITTLE MUSIC">
+        <div class="experience-heading light-heading"><div><h2>Alexandra</h2></div><span class="chapter-mark">02 / 04</span></div>
+        <div class="music-layout">
+          <div class="record-wrap"><div class="record" id="record"><div class="record-label"><div class="asset-frame album-art"><img src="snoopylistening.png" alt="Alexandra album cover" /></div></div><span class="record-shine"></span></div><span class="needle"></span></div>
+          <div class="player-card"><span class="tiny-label">NOW PLAYING · REALITY CLUB</span><h3>Alexandra</h3><p class="artist-line">Reality Club <span>✦</span></p><div class="waveform"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="audio-progress"><span id="audioProgress"></span></div><div class="time-row"><span id="currentTime">0:00</span><span id="duration">0:00</span></div><div class="player-controls"><button class="round-control" id="prevBtn" type="button" aria-label="Previous song">↶</button><button class="play-control" id="playBtn" type="button" aria-label="Play song">▶</button><button class="round-control" id="nextBtn" type="button" aria-label="Next song">↷</button></div><audio id="audio" preload="metadata"><source src="alexandra.mp3" type="audio/mpeg" /></audio></div>
+        </div>
+      </section>
+
+      <!-- SCREEN 8: Letter -->
+      <section class="screen screen-letter" data-screen="8" data-label="A LOVE LETTER">
+        <div class="experience-heading"><div><p class="eyebrow">written just for you</p><h2>A little<br /><em>love letter</em></h2></div><span class="chapter-mark">03 / 04</span></div>
+        <div class="letter-paper"><div class="letter-stamp">✦<br /><small>BLUE<br />XMAS</small></div><div class="letter-content"><h3>Merry Christmas, Fye! </h3><div id="letterMessage" class="letter-message" contenteditable="true" aria-label="Editable Christmas letter">Merry Christmas! I hope you're enjoying this special time of the year with the people you love.<br /><br />I just want to remind you that you are special, and I hope this Christmas brings you happiness, peace, and wonderful memories.<br /><br />I prepared this little surprise just to make you smile. I hope you enjoy every little part of it.<br /><br />Merry Christmas!</div><p class="letter-signoff">kazz,<br /></p></div><div class="letter-snowflake">✣</div></div>
+      </section>
+
+      <!-- SCREEN 9: Forever question -->
+      <section class="screen screen-question" data-screen="9" data-label="ONE LAST QUESTION">
+        <div class="question-copy"><p class="eyebrow">the big question</p><h2>Will you be my<br /><em>forever Christmas?</em> </h2></div>
+        <div class="heart-photos"><span class="heart-photo heart-one"><span class="asset-frame"><img src="snoopyheart.png" alt="Snoopy with a hat" /></span></span><span class="heart-photo heart-two"><span class="asset-frame"><img src="snoopyquestion.png" alt="Snoopy with friends" /></span></span><span class="heart-photo heart-three"><span class="asset-frame"><img src="snoopyletter.png" alt="Snoopy with a cup of coffee" /></span></span></div>
+        <div class="question-actions"><button class="btn btn-primary" id="yesBtn" type="button">Yes!</button><button class="btn btn-ghost" id="noBtn" type="button">No</button></div><p class="question-reaction" id="questionReaction"></p>
+      </section>
+
+      <!-- SCREEN 10: Ending -->
+      <section class="screen screen-ending" data-screen="10" data-label="A PROMISE IN BLUE">
+        <div class="ending-lights" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        <div class="ending-copy reveal-up"><p class="eyebrow">and so it’s a promise</p><h2>Then it’s<br /><em>a promise!</em> </h2><p class="final-message">Merry Christmas, Fye!<br /><br />May this Christmas be filled with happiness, love, and beautiful memories.<br /><br />Thank you for being part of my Christmas.<br /><br /><strong>Merry Christmas!</strong></p><button class="text-btn" id="restartBtn" type="button">replay our little surprise </button></div>
+        <div class="ending-art"><div class="moon-halo large"></div><div class="asset-frame final-art"><img src="snoopyletter.png" alt="Snoopy with friends" /></div><div class="floating-hearts" aria-hidden="true"><span>♡</span><span>♥</span><span>♡</span><span>✦</span><span>♡</span></div>
+      </section>
+    </main>
+
+    <div class="photo-modal" id="photoModal" role="dialog" aria-modal="true" aria-label="Expanded photo" aria-hidden="true"><button class="modal-close" id="modalClose" type="button" aria-label="Close photo">×</button><div class="modal-image" id="modalImage"><span class="photo-placeholder">YOUR<br />PHOTO</span></div><p id="modalCaption"></p></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
